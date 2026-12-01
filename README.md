@@ -29,11 +29,7 @@ The "Three questions" section, its citations and its reference list are generate
 
 ## Still to fill in
 
-Search `index.html` for `TODO`:
-
-- Contact email (planned: artificial.we@reality.design, once the Google Group can receive mail)
-
-Also check the notification date (25 Feb 2027) against CHI's early registration deadline once it is published.
+Check the notification date (25 Feb 2027) against CHI's early registration deadline once it is published.
 
 ## Accepted papers
 

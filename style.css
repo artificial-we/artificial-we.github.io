@@ -369,3 +369,84 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 0.96; }
 
 /* The hero text holds nothing clickable, so the pointer passes through it to the field. */
 .hero .copy, .hero .copy > *, .hero .copy * { pointer-events: none; }
+
+/* ---------- Accent: the field's rainbow instead of a single blue ---------- */
+:root {
+  --rainbow: linear-gradient(90deg, #e5383b 0%, #f7931e 16%, #eeb000 30%, #1fa35c 46%, #2aaee0 60%, #2b6ff3 72%, #7b3fe4 86%, #ef5fa0 100%);
+  --rainbow-v: linear-gradient(180deg, #e5383b 0%, #f7931e 16%, #eeb000 30%, #1fa35c 46%, #2aaee0 60%, #2b6ff3 72%, #7b3fe4 86%, #ef5fa0 100%);
+}
+/* Links: dark text on a rainbow underline that thickens on hover. */
+a { color: var(--ink); text-decoration: none; background: var(--rainbow) no-repeat 0 100% / 100% 2px; padding-bottom: 1px; }
+a:hover { background-size: 100% 4px; }
+.questions a { background-size: 100% 1.5px; }
+.questions a:hover { background-size: 100% 3px; }
+/* Navigation: no underline at rest; rainbow underline for the current section and on hover. */
+.nav .mark, .nav ul a, .skip, footer a { background: none; padding-bottom: 0; }
+.nav ul a { padding: 6px 0; }
+.nav ul a:hover, .nav ul a[aria-current="true"] { color: var(--ink); text-decoration: none; background: var(--rainbow) no-repeat 0 100% / 100% 2px; }
+footer a { background: var(--rainbow) no-repeat 0 100% / 100% 2px; padding-bottom: 1px; }
+/* Buttons: ink at rest, rainbow on hover. */
+.button { background: var(--ink); }
+.button:hover { background: var(--rainbow); color: #fff; text-shadow: 0 0 8px rgba(18, 20, 46, 0.45); }
+/* Organizer cards keep their white card; the hover ring is a rainbow border. */
+.people a { background: var(--white); padding: 12px; border: 2px solid transparent; }
+.people a:hover { box-shadow: none; background: linear-gradient(var(--white), var(--white)) padding-box, var(--rainbow) border-box; }
+/* Rainbow marks: the statement's rule, the question numbers, the accordion sign. */
+.statement { border-left: 4px solid transparent; border-image: var(--rainbow-v) 1; }
+.questions > li > b, .questions .q1 > b, .questions .q2 > b, .questions .q3 > b, summary::after {
+  background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.questions { border-top: 3px solid transparent; border-image: var(--rainbow) 1; }
+:focus-visible { outline-color: #7b3fe4; }
+
+/* Trial: the link text itself wears the rainbow, in place of an underline. */
+a, .questions a, footer a {
+  background: var(--rainbow); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding-bottom: 0; font-weight: 600;
+}
+a:hover, .questions a:hover { background-size: auto; filter: saturate(1.4) brightness(0.85); }
+/* Things that are links but not coloured text. */
+.nav .mark, .skip, .people a, .button {
+  -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-weight: inherit; filter: none;
+}
+.nav .mark { background: none; color: var(--ink); font-weight: 900; }
+.button { background: var(--ink); color: #fff; font-weight: 700; }
+.button:hover { background: var(--rainbow); filter: none; }
+.people a { background: var(--white); color: var(--ink); }
+.people a:hover { background: linear-gradient(var(--white), var(--white)) padding-box, var(--rainbow) border-box; filter: none; }
+/* Navigation: dark at rest, rainbow text for the current section and on hover. */
+.nav ul a { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-weight: 500; }
+.nav ul a:hover, .nav ul a[aria-current="true"] {
+  background: var(--rainbow); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent; font-weight: 700; filter: none;
+}
+
+/* Citations and reference links: one colour with a plain underline. */
+.questions a, .questions a:hover, details.refs a, details.refs a:hover {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--ink); -webkit-text-fill-color: currentColor; filter: none; font-weight: 400;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  text-decoration-color: rgba(18, 20, 46, 0.4);
+}
+.questions a:hover, details.refs a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+
+/* The site name wears the full rainbow; its small label stays grey. */
+.nav .mark { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; font-weight: 900; }
+.nav .mark .name {
+  background: var(--rainbow); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.nav .mark small { color: var(--ink-2); -webkit-text-fill-color: var(--ink-2); }
+
+/* Body links: dark text on a rainbow underline (not rainbow text). */
+main a, footer a {
+  background: var(--rainbow) no-repeat 0 100% / 100% 2px; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--ink); -webkit-text-fill-color: currentColor; font-weight: inherit; filter: none; padding-bottom: 1px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+main a:hover, footer a:hover { background-size: 100% 4px; filter: none; }
+main .people a { background: var(--white); padding: 12px; }
+main .people a:hover { background: linear-gradient(var(--white), var(--white)) padding-box, var(--rainbow) border-box; }
+main .questions a, main .questions a:hover, main details.refs a, main details.refs a:hover { background: none; padding-bottom: 0; }
