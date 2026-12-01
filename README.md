@@ -28,7 +28,6 @@ Plain HTML, CSS and JavaScript, no build step. Changes go live a minute or two a
 
 Search `index.html` for `TODO`:
 
-- Submission link (the "Submit" buttons and the "Submission link" line)
 - Contact email
 
 Also check the notification date (25 Feb 2027) against CHI's early registration deadline once it is published.
