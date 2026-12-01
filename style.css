@@ -188,6 +188,7 @@ th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; borde
 th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 td.when { font-weight: 700; white-space: nowrap; }
 tr.session td { padding-top: 24px; font-weight: 800; font-stretch: 75%; font-size: 1.2rem; border-bottom: 2px solid var(--ink); }
+tr.part td { padding-top: 16px; font-weight: 700; font-style: italic; border-bottom: 1px solid var(--ink); }
 
 .note { background: var(--white); border-radius: 14px; padding: 16px 18px; box-shadow: 0 0 0 1px var(--rule); }
 
