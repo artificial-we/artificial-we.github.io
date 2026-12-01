@@ -126,7 +126,7 @@
   function hero(canvas) {
     let ctx, W, H, BW, BH, R, G, glyphs = {}, running = false, raf = 0;
     const t0 = performance.now();
-    const pointer = { x: 0, y: 0, w: 0, target: 0, hue: 0, downAt: 0, reach: 1 };
+    const pointer = { x: 0, y: 0, w: 0, target: 0, hue: 0, downAt: 0, reach: 1, k: 3, ph: 0 };
 
     // One colour per principal, taken from the shared palette.
     const HUES = [3, 4, 5, 6, 7];
@@ -181,8 +181,11 @@
         x: q.x + W * 0.07 * Math.sin(t * 0.21 + q.ph), y: q.y + H * 0.08 * Math.sin(t * 0.17 + q.ph * 1.7),
         r: R * 0.6 * q.reach * (1 + 0.12 * Math.sin(t * 0.4 + q.ph)), w: q.w, hue: q.hue,
         norm: 2.3 + 1.1 * Math.sin(t * 0.22 + q.ph), rot: 0.4 * Math.sin(t * 0.13 + q.ph),
+        amp: q.amp, k: q.k, ph: q.lobe + t * 0.25,
       }));
-      if (pointer.w > 0.01) P.push({ x: pointer.x, y: pointer.y, r: R * 0.6 * pointer.reach, w: pointer.w, hue: pointer.hue, norm: 2, rot: 0, you: true });
+      // The longer you hold, the less round your reach becomes: lobes push outwards.
+      if (pointer.w > 0.01) P.push({ x: pointer.x, y: pointer.y, r: R * 0.6 * pointer.reach, w: pointer.w, hue: pointer.hue, norm: 2, rot: 0, you: true,
+        amp: 0.24 * Math.min(1, (pointer.reach - 1) / 1.2), k: pointer.k, ph: pointer.ph + t * 0.5 });
       return P;
     }
 
@@ -197,7 +200,12 @@
         const c = Math.cos(p.rot), s = Math.sin(p.rot);
         const rx = Math.abs(dx * c - dy * s), ry = Math.abs(dx * s + dy * c);
         const d = Math.pow(Math.pow(rx, p.norm) + Math.pow(ry * 1.25, p.norm), 1 / p.norm);
-        const m = p.w * Math.max(0, 1 - d / p.r);
+        let reach = p.r;
+        if (p.amp) {
+          const a = Math.atan2(dy, dx);
+          reach *= 1 + p.amp * Math.sin(p.k * a + p.ph) + 0.5 * p.amp * Math.sin((p.k + 2) * a - p.ph * 1.3);
+        }
+        const m = p.w * Math.max(0, 1 - d / reach);
         if (m > best) { second = best; rival = own; best = m; own = n; }
         else if (m > second) { second = m; rival = n; }
       }
@@ -301,6 +309,7 @@
       const r = canvas.getBoundingClientRect();
       pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.target = 1;
       pointer.downAt = performance.now();
+      pointer.k = 3 + Math.floor(Math.random() * 3); pointer.ph = Math.random() * TAU;
     });
     const release = (e, keep) => {
       if (!pointer.downAt) return;
@@ -312,7 +321,8 @@
       const ph = Math.random() * TAU, t = (now - t0) / 1000;
       // Start the wander from here, so the H does not jump when it is left behind.
       planted.push({ x: e.clientX - r.left - W * 0.07 * Math.sin(t * 0.21 + ph), y: e.clientY - r.top - H * 0.08 * Math.sin(t * 0.17 + ph * 1.7),
-        ph, reach, born: now, w: Math.max(pointer.w, 0.5), target: 1, hue: pointer.hue });
+        ph, reach, born: now, w: Math.max(pointer.w, 0.5), target: 1, hue: pointer.hue,
+        amp: 0.24 * Math.min(1, (reach - 1) / 1.2), k: pointer.k, lobe: pointer.ph + t * 0.5 - t * 0.25 });
       const staying = planted.filter((q) => q.target > 0);
       if (staying.length > 3) staying[0].target = 0;
       pointer.hue = nextHue(); pointer.w = 0; pointer.reach = 1;

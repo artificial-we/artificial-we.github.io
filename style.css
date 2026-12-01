@@ -363,3 +363,9 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 0.96; }
 .nav ul li { margin: 0; display: flex; align-items: center; }
 .nav ul a { display: block; line-height: 1; padding: 6px 0; position: relative; top: 1px; }
 .nav .button { line-height: 1; }
+
+/* Subtitle: the title's family at regular weight. */
+.hero .subtitle { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; }
+
+/* The hero text holds nothing clickable, so the pointer passes through it to the field. */
+.hero .copy, .hero .copy > *, .hero .copy * { pointer-events: none; }
