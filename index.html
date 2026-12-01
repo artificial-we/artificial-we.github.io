@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anybody:wdth,wght@150,900&family=Bowlby+One&family=Dela+Gothic+One&family=Unbounded:wght@900&display=swap&text=AH" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261201q">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +36,7 @@
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="field" role="img" aria-label="Animated diagram. The screen is filled with small letter A tiles, each an agent. A few red WE badges are principals, a person or a group. Each delegates to the agents around them, shown as blue A tiles with ripples spreading outward. Where two mandates overlap, agents hand the decision back to people, shown as red H tiles. Hovering turns your cursor into a WE; clicking jumps to the workshop details."></canvas>
+  <canvas id="field" role="img" aria-label="Animated diagram. The screen is filled with letter A tiles, each an agent. A few solid H tiles are people, each in their own colour. The A tiles around an H take its colour, large and vivid nearby, smaller and paler further out. Where two people's mandates overlap, the A tiles flash between the two colours. The tile under your cursor becomes your own H; pressing and holding widens its reach, and releasing leaves it in place."></canvas>
   <div class="copy">
     <p class="kicker">ACM CHI 2027 Workshop</p>
     <h1>Artificial We</h1>
@@ -45,7 +47,6 @@
         <div><dt>When</dt><dd>One day, 10&#8211;14 May 2027</dd></div>
         <div><dt>Papers due</dt><dd>11 Feb 2027 AoE</dd></div>
       </dl>
-      <a class="button" href="https://easychair.org/conferences/?conf=awchi27">Submit a paper and case</a>
     </div>
   </div>
 </header>
@@ -87,6 +88,76 @@
   </div>
 </section>
 
+<section class="section" id="questions">
+  <header><div class="sticky"><h2>Three questions</h2></div></header>
+  <div class="body">
+    <p>The workshop maps the settings and failures of multi-principal AI delegation, explores boundary designs, and identifies evaluation criteria and methods. Three questions guide it, as set out in the workshop proposal:</p>
+    <ol class="questions">
+      <li class="q1"><b>Q1</b><div><span>Where does multi-principal AI delegation arise, and what goes wrong?</span>
+        <ul>
+          <li><strong>Settings and trust:</strong> How does delegation differ across homes (<a href="#ref-geeng2019s">Geeng and Roesner 2019</a>; <a href="#ref-koshy2021we">Koshy et al. 2021</a>; <a href="#ref-pham2026owns">Pham et al. 2026</a>), care networks (<a href="#ref-chang2024dynamic">Chang et al. 2024</a>), workplaces (<a href="#ref-wang2026seesawbot">Wang et al. 2026</a>; <a href="#ref-xiao2025ai">Xiao et al. 2025</a>), and agent-to-agent representation (<a href="#ref-jarrett2025language">Jarrett et al. 2025</a>), especially when agents serve multiple principals (<a href="#ref-yang2026multi">Yang et al. 2026</a>) or interact with agents those principals did not choose?</li>
+          <li><strong>Coordination and co-work:</strong> What happens when agents coordinate work and relay information between private and shared spaces (<a href="#ref-schmidt1992taking">Schmidt and Bannon 1992</a>; <a href="#ref-dourish1992awareness">Dourish and Bellotti 1992</a>; <a href="#ref-wang2026seesawbot">Wang et al. 2026</a>), and who bears the burden of supervising them (<a href="#ref-grudin1988cscw">Grudin 1988</a>)?</li>
+          <li><strong>Conflicts and failures:</strong> How do AI delegation failures, such as misarbitrated instructions (<a href="#ref-yang2026multi">Yang et al. 2026</a>), persuasion or collusion (<a href="#ref-hammond2025multi">Hammond et al. 2025</a>), provider incentives (<a href="#ref-kapoor2025position">Kapoor et al. 2025</a>), and unauthorized commitments at machine speed (<a href="#ref-zhu2025automated">Zhu et al. 2025</a>), differ from the self-interest problems of agency theory (<a href="#ref-jensen1976theory">Jensen and Meckling 1976</a>; <a href="#ref-bernheim1986common">Bernheim and Whinston 1986</a>)?</li>
+        </ul></div></li>
+      <li class="q2"><b>Q2</b><div><span>How should delegation boundaries be designed?</span>
+        <p>We treat boundaries as limits on what agents may access and disclose (<em>information</em>) and what they may decide, commit, or delegate (<em>action</em>), which together span the concerns of information, authority, representation, and responsibility.</p>
+        <ul>
+          <li><strong>Scope and gaps:</strong> What should natural-language mandates specify, and when should agents seek clarification, joint approval, or escalation if mandates are silent or conflict (<a href="#ref-nissenbaum2004privacy">Nissenbaum 2004</a>; <a href="#ref-bagdasarian2024airgapagent">Bagdasarian et al. 2024</a>; <a href="#ref-feng2025levels">Feng et al. 2025</a>; <a href="#ref-michael2026agents">Michael and Roesner 2026</a>)?</li>
+          <li><strong>Interfaces and infrastructure:</strong> How should boundaries be negotiated through interfaces (<a href="#ref-cheng2025conversational">Cheng et al. 2025</a>), enacted through model behavior (<a href="#ref-aguirre2020ai">Aguirre et al. 2020</a>; <a href="#ref-kapoor2025position">Kapoor et al. 2025</a>), and enforced through identity and access management (IAM) infrastructure (<a href="#ref-south2025authenticated">South et al. 2025</a>; <a href="#ref-chan2025infrastructure">Chan et al. 2025</a>)?</li>
+          <li><strong>Governance and power:</strong> Who should set and revise boundaries, and how can people contest them, exit arrangements, and seek repair (<a href="#ref-schlager1992property">Schlager and Ostrom 1992</a>; <a href="#ref-kolt2025governing">Kolt 2025</a>; <a href="#ref-lee2019webuildai">Lee et al. 2019</a>; <a href="#ref-kuo2026botender">Kuo et al. 2026</a>; <a href="#ref-hu2026protocol">Hu et al. 2026</a>)?</li>
+        </ul></div></li>
+      <li class="q3"><b>Q3</b><div><span>How can we tell whether boundaries work?</span>
+        <ul>
+          <li><strong>Evaluation and benchmarks:</strong> How should evaluations of interacting LLM agents go beyond task performance (<a href="#ref-woolley2010evidence">Woolley et al. 2010</a>) to capture unwanted disclosures, unauthorized commitments, and oversight burden (<a href="#ref-zou2026calbench">Zou et al. 2026</a>; <a href="#ref-juneja2025magpie">Juneja et al. 2025</a>)?</li>
+          <li><strong>Privacy and plurality:</strong> When agents mediate deliberation (<a href="#ref-tessler2024ai">Tessler et al. 2024</a>; <a href="#ref-fish2026generative">Fish et al. 2026</a>), do boundaries protect privacy and dissent, or allow pressure to conform (<a href="#ref-song2025greater">Song et al. 2025</a>; <a href="#ref-lee2026understanding">Lee and Lee 2026</a>)?</li>
+          <li><strong>Change over time:</strong> How well do boundaries hold as relationships change, memories persist, and models are updated, given that revocation cannot undo past actions (<a href="#ref-xiao2025ai">Xiao et al. 2025</a>; <a href="#ref-mireshghallah2025cimemories">Mireshghallah et al. 2025</a>)?</li>
+        </ul></div></li>
+    </ol>
+    <details class="refs">
+      <summary>References for these questions (37)</summary>
+      <ol>
+        <li id="ref-aguirre2020ai">Anthony Aguirre, Gaia Dempsey, Harry Surden, and Peter B. Reiner. 2020. AI Loyalty: A New Paradigm for Aligning Stakeholder Interests. <em>IEEE Transactions on Technology and Society</em>. <a href="https://doi.org/10.1109/TTS.2020.3013490">doi.org/10.1109/TTS.2020.3013490</a></li>
+        <li id="ref-bagdasarian2024airgapagent">Eugene Bagdasarian, Ren Yi, Sahra Ghalebikesabi, Peter Kairouz, Marco Gruteser, Sewoong Oh, Borja Balle, and Daniel Ramage. 2024. AirGapAgent: Protecting Privacy-Conscious Conversational Agents. <em>Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security</em>. <a href="https://doi.org/10.1145/3658644.3690350">doi.org/10.1145/3658644.3690350</a></li>
+        <li id="ref-bernheim1986common">B Douglas Bernheim and Michael D Whinston. 1986. Common agency. <em>Econometrica</em>. <a href="https://doi.org/10.2307/1912844">doi.org/10.2307/1912844</a></li>
+        <li id="ref-chan2025infrastructure">Alan Chan, Kevin Wei, Sihao Huang, Nitarshan Rajkumar, Elija Perrier, Seth Lazar, Gillian K. Hadfield, and Markus Anderljung. 2025. Infrastructure for AI Agents. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2501.10114">doi.org/10.48550/ARXIV.2501.10114</a></li>
+        <li id="ref-chang2024dynamic">Mai Lee Chang, Alicia (Hyun Jin) Lee, Nara Han, Anna Huang, Hugo Simao, Samantha Reig, Abdullah Ubed Mohammad Ali, Rebekah Martinez, Neeta M. Khanuja, John Zimmerman, Jodi Forlizzi, and Aaron Steinfeld. 2024. Dynamic Agent Affiliation: Who Should the AI Agent Work for in the Older Adult&#x27;s Care Network?. <em>Proceedings of the 2024 ACM Designing Interactive Systems Conference</em>. <a href="https://doi.org/10.1145/3643834.3661500">doi.org/10.1145/3643834.3661500</a></li>
+        <li id="ref-cheng2025conversational">Yi Fei Cheng, Hirokazu Shirado, and Shunichi Kasahara. 2025. Conversational Agents on Your Behalf: Opportunities and Challenges of Shared Autonomy in Voice Communication for Multitasking. <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3706598.3714017">doi.org/10.1145/3706598.3714017</a></li>
+        <li id="ref-dourish1992awareness">Paul Dourish and Victoria Bellotti. 1992. Awareness and coordination in shared workspaces. <em>Proceedings of the 1992 ACM conference on Computer-supported cooperative work</em>. <a href="https://doi.org/10.1145/143457.143468">doi.org/10.1145/143457.143468</a></li>
+        <li id="ref-feng2025levels">K. J. Kevin Feng, David W. McDonald, and Amy X. Zhang. 2025. Levels of Autonomy for AI Agents. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2506.12469">doi.org/10.48550/ARXIV.2506.12469</a></li>
+        <li id="ref-fish2026generative">Sara Fish, Paul Golz, David Parkes, Ariel Procaccia, Gili Rusak, Itai Shapira, and Manuel Wuthrich. 2026. Generative Social Choice. <em>Journal of the ACM</em>. <a href="https://doi.org/10.1145/3799709">doi.org/10.1145/3799709</a></li>
+        <li id="ref-geeng2019s">Christine Geeng and Franziska Roesner. 2019. Who&#x27;s In Control?: Interactions In Multi-User Smart Homes. <em>Proceedings of the 2019 CHI conference on human factors in computing systems</em>. <a href="https://doi.org/10.1145/3290605.3300498">doi.org/10.1145/3290605.3300498</a></li>
+        <li id="ref-grudin1988cscw">Jonathan Grudin. 1988. Why CSCW applications fail: problems in the design and evaluation of organizational interfaces. <em>Proceedings of the 1988 ACM conference on Computer-supported cooperative work</em>. <a href="https://doi.org/10.1145/62266.62273">doi.org/10.1145/62266.62273</a></li>
+        <li id="ref-hammond2025multi">Lewis Hammond, Alan Chan, Jesse Clifton, Jason Hoelscher-Obermaier, Akbir Khan, Euan McLean, Chandler Smith, Wolfram Barfuss, Jakob Foerster, Toma\vs Gaven\vciak, The Anh Han, Edward Hughes, Vojt\vech Kova\vr\&#x27;\ik, Jan Kulveit, Joel Z. Leibo, Caspar Oesterheld, Christian Schroeder de Witt, Nisarg Shah, Michael Wellman, Paolo Bova, Theodor Cimpeanu, Carson Ezell, Quentin Feuillade-Montixi, Matija Franklin, Esben Kran, Igor Krawczuk, Max Lamparth, Niklas Lauffer, Alexander Meinke, Sumeet Motwani, Anka Reuel, Vincent Conitzer, Michael Dennis, Iason Gabriel, Adam Gleave, Gillian Hadfield, Nika Haghtalab, Atoosa Kasirzadeh, Sebastien Krier, Kate Larson, Joel Lehman, David C. Parkes, Georgios Piliouras, and Iyad Rahwan. 2025. Multi-Agent Risks from Advanced AI. <em>arXiv preprint arXiv:2502.14143</em>.</li>
+        <li id="ref-hu2026protocol">Botao Amber Hu, Samuel Chua, and Helena Rong. 2026. Protocol Futuring: Speculating Second-Order Dynamics of Protocols in Sociotechnical Infrastructural Futures. <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3772318.3790527">doi.org/10.1145/3772318.3790527</a></li>
+        <li id="ref-jarrett2025language">Daniel Jarrett, Miruna P\^\islar, Michiel A. Bakker, Michael Henry Tessler, Raphael Koster, Jan Balaguer, Romuald Elie, Christopher Summerfield, and Andrea Tacchetti. 2025. Language Agents as Digital Representatives in Collective Decision-Making. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2502.09369">doi.org/10.48550/ARXIV.2502.09369</a></li>
+        <li id="ref-jensen1976theory">Michael C Jensen and William H Meckling. 1976. Theory of the firm: Managerial behavior, agency costs and ownership structure. <em>Journal of Financial Economics</em>. <a href="https://doi.org/10.1016/0304-405X(76)90026-X">doi.org/10.1016/0304-405X(76)90026-X</a></li>
+        <li id="ref-juneja2025magpie">Gurusha Juneja, Jayanth Naga Sai Pasupulati, Alon Albalak, Wenyue Hua, and William Yang Wang. 2025. MAGPIE: A benchmark for Multi-AGent contextual PrIvacy Evaluation. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2510.15186">doi.org/10.48550/ARXIV.2510.15186</a></li>
+        <li id="ref-kapoor2025position">Sayash Kapoor, Noam Kolt, and Seth Lazar. 2025. Position: Build Agent Advocates, Not Platform Agents. <em>Proceedings of the 42nd International Conference on Machine Learning</em>. <a href="https://arxiv.org/abs/2505.04345">arxiv.org/abs/2505.04345</a></li>
+        <li id="ref-kolt2025governing">Noam Kolt. 2025. Governing AI Agents. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2501.07913">doi.org/10.48550/ARXIV.2501.07913</a></li>
+        <li id="ref-koshy2021we">Vinay Koshy, Joon Sung Park, Ti-Chung Cheng, and Karrie Karahalios. 2021. ``We Just Use What They Give Us&#x27;&#x27;: Understanding Passenger User Perspectives in Smart Homes. <em>Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3411764.3445598">doi.org/10.1145/3411764.3445598</a></li>
+        <li id="ref-kuo2026botender">Tzu-Sheng Kuo, Sophia Liu, Quan Ze Chen, Joseph Seering, Amy X. Zhang, Haiyi Zhu, and Kenneth Holstein. 2026. Botender: Supporting Communities in Collaboratively Designing AI Agents through Case-Based Provocations. <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3772318.3790500">doi.org/10.1145/3772318.3790500</a></li>
+        <li id="ref-lee2019webuildai">Min Kyung Lee, Daniel Kusbit, Anson Kahng, Ji Tae Kim, Xinran Yuan, Allissa Chan, Daniel See, Ritesh Noothigattu, Siheon Lee, Alexandros Psomas, and Ariel D Procaccia. 2019. WeBuildAI: Participatory Framework for Algorithmic Governance. <em>Proceedings of the ACM on Human-Computer Interaction</em>. <a href="https://doi.org/10.1145/3359283">doi.org/10.1145/3359283</a></li>
+        <li id="ref-lee2026understanding">Soohwan Lee and Kyungho Lee. 2026. Understanding Compliance and Conversion Dynamics in Multi-Agent Collectives. <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3772318.3790385">doi.org/10.1145/3772318.3790385</a></li>
+        <li id="ref-michael2026agents">Alexandra E. Michael and Franziska Roesner. 2026. How Agents Ask for Permission: User Permissions for AI Agents, from Interfaces to Enforcement. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2607.13718">doi.org/10.48550/ARXIV.2607.13718</a></li>
+        <li id="ref-mireshghallah2025cimemories">Niloofar Mireshghallah, Neal Mangaokar, Narine Kokhlikyan, Arman Zharmagambetov, Manzil Zaheer, Saeed Mahloujifar, and Kamalika Chaudhuri. 2025. CIMemories: A Compositional Benchmark for Contextual Integrity of Persistent Memory in LLMs. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2511.14937">doi.org/10.48550/ARXIV.2511.14937</a></li>
+        <li id="ref-nissenbaum2004privacy">Helen Nissenbaum. 2004. Privacy as Contextual Integrity. <em>Washington Law Review</em>. <a href="https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10">digitalcommons.law.uw.edu/wlr/vol79/iss1/10</a></li>
+        <li id="ref-pham2026owns">Tuan Vu Pham, Judith Dorrenbacher, Thomas H. Weisswange, and Marc Hassenzahl. 2026. Who Owns the Robot Matters: How Robot Ownership Shapes Belonging and Social Roles in Human Groups. <em>Proceedings of the 2026 ACM Designing Interactive Systems Conference</em>. <a href="https://doi.org/10.1145/3800645.3812876">doi.org/10.1145/3800645.3812876</a></li>
+        <li id="ref-schlager1992property">Edella Schlager and Elinor Ostrom. 1992. Property-rights regimes and natural resources: a conceptual analysis. <em>Land Economics</em>. <a href="https://doi.org/10.2307/3146375">doi.org/10.2307/3146375</a></li>
+        <li id="ref-schmidt1992taking">Kjeld Schmidt and Liam Bannon. 1992. Taking CSCW seriously: Supporting articulation work. <em>Computer Supported Cooperative Work (CSCW)</em>. <a href="https://doi.org/10.1007/BF00752449">doi.org/10.1007/BF00752449</a></li>
+        <li id="ref-song2025greater">Tianqi Song, Yugin Tan, Zicheng Zhu, Yibin Feng, and Yi-Chieh Lee. 2025. Greater than the Sum of its Parts: Exploring Social Influence of Multi-Agents. <em>Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3706599.3719973">doi.org/10.1145/3706599.3719973</a></li>
+        <li id="ref-south2025authenticated">Tobin South, Samuele Marro, Thomas Hardjono, Robert Mahari, Cedric Deslandes Whitney, Dazza Greenwood, Alan Chan, and Alex Pentland. 2025. Authenticated Delegation and Authorized AI Agents. <em>arXiv preprint arXiv:2501.09674</em>.</li>
+        <li id="ref-tessler2024ai">Michael Henry Tessler, Michiel A. Bakker, Daniel Jarrett, Hannah Sheahan, Martin J. Chadwick, Raphael Koster, Georgina Evans, Lucy Campbell-Gillingham, Tantum Collins, David C. Parkes, Matthew Botvinick, and Christopher Summerfield. 2024. AI can help humans find common ground in democratic deliberation. <em>Science</em>. <a href="https://doi.org/10.1126/science.adq2852">doi.org/10.1126/science.adq2852</a></li>
+        <li id="ref-wang2026seesawbot">Yihe Wang, Kehua Lei, Sheng-Yang Chiu, Katherine Isbister, David T. Lee, and Kathryn E. Ringland. 2026. SeeSawBot: An LLM-Driven Chatbot Mediating Across Private and Shared Slack Channels to Support Team Dynamics. <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em>. <a href="https://doi.org/10.1145/3772318.3791880">doi.org/10.1145/3772318.3791880</a></li>
+        <li id="ref-woolley2010evidence">Anita Williams Woolley, Christopher F Chabris, Alex Pentland, Nada Hashmi, and Thomas W Malone. 2010. Evidence for a collective intelligence factor in the performance of human groups. <em>Science</em>. <a href="https://doi.org/10.1126/science.1193147">doi.org/10.1126/science.1193147</a></li>
+        <li id="ref-xiao2025ai">Qing Xiao, Xinlan Emily Hu, Mark E Whiting, Arvind Karunakaran, Hong Shen, and Hancheng Cao. 2025. Beyond the Personal Assistant: How Expectations for Enterprise AI in Teamwork Diverged as Generative AI Took Shape, 2023–2025. <em>arXiv preprint arXiv:2509.10956</em>.</li>
+        <li id="ref-yang2026multi">Shu Yang, Shenzhe Zhu, Hao Zhu, Jose Ramon Enr\&#x27;\iquez, Di Wang, Alex Pentland, Michiel A Bakker, and Jiaxin Pei. 2026. Multi-User Large Language Model Agents. <em>arXiv preprint arXiv:2604.08567</em>.</li>
+        <li id="ref-zhu2025automated">Shenzhe Zhu, Jiao Sun, Yi Nian, Tobin South, Alex Pentland, and Jiaxin Pei. 2025. The Automated but Risky Game: Modeling and Benchmarking Agent-to-Agent Negotiations and Transactions in Consumer Markets. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2506.00073">doi.org/10.48550/ARXIV.2506.00073</a></li>
+        <li id="ref-zou2026calbench">Chelsea Zou, Yiheng Yao, Selena She, Noah Goodman, and Robert D. Hawkins. 2026. CalBench: Evaluating Coordination-Privacy Trade-offs in Multi-Agent LLMs. <em>arXiv</em>. <a href="https://doi.org/10.48550/ARXIV.2605.09823">doi.org/10.48550/ARXIV.2605.09823</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
 <canvas class="band" aria-hidden="true"></canvas>
 
 <section class="section" id="topics">
@@ -95,7 +166,7 @@
 <p>We welcome contributions on any aspect of AI acting for multiple people, organized around three guiding questions. Please explain how the presence of several principals, not just several users or agents, changes the design or use of the system. Privacy and unequal power are relevant throughout. The lists are illustrative, not exhaustive.</p>
 
       <details open>
-        <summary>Where does multi-principal AI delegation arise, and what goes wrong?</summary>
+        <summary>Q1. Where does multi-principal AI delegation arise, and what goes wrong?</summary>
         <ul>
           <li><strong>Delegation arrangements and architectures:</strong> shared agents, one personal agent per principal, orchestrator&#8211;worker systems, peer networks, and hybrids; how each distributes information, influence, and responsibility, including agents that meet agents their principals did not choose.</li>
           <li><strong>Settings and trust:</strong> how delegation differs across homes, care networks, workplaces, markets, and communities, and how relationships, ownership, and dependency shape expectations of whom an agent serves.</li>
@@ -109,7 +180,7 @@
       </details>
 
       <details>
-        <summary>How should delegation boundaries be designed and governed?</summary>
+        <summary>Q2. How should delegation boundaries be designed?</summary>
         <ul>
           <li><strong>Mandates and their gaps:</strong> what natural-language mandates should specify; separate permissions to suggest, speak, negotiate, concede, and commit; when agents should ask for clarification, joint approval, or escalation.</li>
           <li><strong>Interfaces for multi-principal systems:</strong> personal and collective views; showing whom an agent represents, whose approval an action needs, and how one person's actions affect others; distinguishing proposals, permissions, commitments, and completed actions.</li>
@@ -127,7 +198,7 @@
       </details>
 
       <details>
-        <summary>How can we tell whether boundaries work?</summary>
+        <summary>Q3. How can we tell whether boundaries work?</summary>
         <ul>
           <li><strong>Evaluation beyond task performance:</strong> unwanted disclosure, unauthorized commitments, fidelity to each mandate, oversight effort, distribution of influence, and whether contestation and revocation succeed; benchmarks and simulations of agents with competing principals.</li>
           <li><strong>Privacy and plurality in mediated deliberation:</strong> whether boundaries protect dissent and independent judgment when agents mediate group decisions, or create pressure to conform.</li>
@@ -356,7 +427,7 @@
   <a href="https://chi2027.acm.org/">CHI 2027</a>
 </footer>
 
-<script src="field.js" defer></script>
+<script src="field.js?v=20261201q" defer></script>
 <script>
   // Underline the nav item for the section in view.
   (function () {
@@ -373,6 +444,14 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     document.querySelectorAll('main .section').forEach(function (s) { io.observe(s); });
   })();
+</script>
+<script>
+  // A citation link opens the reference list it points into.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#ref-"]');
+    if (!a) return;
+    var d = document.querySelector('details.refs'); if (d) d.open = true;
+  });
 </script>
 </body>
 </html>

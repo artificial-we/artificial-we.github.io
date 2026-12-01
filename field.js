@@ -1,12 +1,13 @@
 /* Artificial We — delegation field.
-   WE = a principal (a person or a collective: a household, a team, a community).
+   H  = a person: a principal. The tile a principal stands on is a solid H in their colour.
    A  = an agent. Big A's are direct delegates; smaller A's are sub-agents, one level of
-        sub-delegation per split.
-   H  = a human called back in: where mandates overlap, agents escalate instead of
-        deciding alone.
+        sub-delegation per split. Each A wears its principal's colour, paler further out.
    Hero: a quadtree mosaic of agent tiles that keeps merging and splitting as mandate
-   shapes morph. Hover: the cursor is a WE. Click: jump to the content.
-   Bands: two waves of agents pass through each other; where they meet, H. */
+   shapes morph. Where two mandates overlap, the A's flash between the two colours.
+   Hover: the tile under your cursor is your own H. Click: leave it there.
+   Bands: two ribbons of agents pass through each other. Each wave of a ribbon follows
+   one H riding its crest and wears that person's colour; where the ribbons cross, the
+   agents flash between the two colours. */
 (function () {
   "use strict";
 
@@ -18,6 +19,18 @@
     faint: css.getPropertyValue("--dot").trim() || "#cdd0dd",
   };
   const FONT = '"Archivo", "Arial Narrow", Arial, sans-serif';
+  // Wide, heavy display faces. The field's letters drift from one to the next.
+  const FACES = [
+    { family: "Anybody", weight: 900, stretch: "extra-expanded" },
+    { family: "Alfa Slab One", weight: 400 },
+    { family: "Unbounded", weight: 900 },
+    { family: "Dela Gothic One", weight: 400 },
+    { family: "Bowlby One", weight: 400 },
+  ];
+  // One palette for the whole site: the Progress Pride rainbow (red, orange, gold, green,
+  // blue, violet) plus the trans flag's pink and light blue, each deepened a little so
+  // letters stay legible on the pale page. The first three are the seeded principals.
+  const PALETTE = ["#e5383b", "#2b6ff3", "#1fa35c", "#f7931e", "#7b3fe4", "#eeb000", "#ef5fa0", "#2aaee0"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   const TAU = Math.PI * 2;
@@ -86,19 +99,18 @@
 
   /* ---------------- Hero ----------------
      A quadtree of agent tiles, in the manner of a mosaic that keeps re-dividing.
-     Near a principal (red WE), agents are large: direct delegates with broad authority.
-     Further out, tiles split into smaller and smaller A's: sub-delegation, agent to
-     sub-agent. Where two principals' mandates overlap, agents escalate to people: H.
-     Mandate shapes morph between diamond, circle and square, so the field keeps
-     merging and splitting. Hover: the cursor is a WE with its own mandate.
-     Click: scroll down to the content. */
-  function fillGlyph(text, color, w, h) {
+     Each principal is a solid H tile in their own colour. Near it, agents are large:
+     direct delegates with broad authority. Further out, tiles split into smaller and
+     paler A's: sub-delegation. Where two mandates overlap, the A's flash between the
+     two colours. Hover: the tile under the cursor is your H. Click: leave it there. */
+  function fillGlyph(text, color, w, h, face) {
     // Stretch a glyph to fill its whole tile (wide, squat letters), with a small gap.
     const c = document.createElement("canvas");
     c.width = Math.ceil(w * DPR); c.height = Math.ceil(h * DPR);
     const g = c.getContext("2d");
     g.scale(DPR, DPR);
-    setFont(g, 100, 900);
+    if (face) { g.font = `${face.weight} 100px "${face.family}", ${FONT}`; if ("fontStretch" in g) g.fontStretch = face.stretch || "normal"; }
+    else setFont(g, 100, 900);
     const m = g.measureText(text);
     const asc = m.actualBoundingBoxAscent || 72, desc = m.actualBoundingBoxDescent || 0;
     const gw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight || m.width;
@@ -112,15 +124,30 @@
   }
 
   function hero(canvas) {
-    let ctx, W, H, BW, BH, R, G, running = false, raf = 0;
+    let ctx, W, H, BW, BH, R, G, glyphs = {}, running = false, raf = 0;
     const t0 = performance.now();
-    const pointer = { x: 0, y: 0, w: 0, target: 0 };
+    const pointer = { x: 0, y: 0, w: 0, target: 0, hue: 0, downAt: 0, reach: 1 };
 
+    // One colour per principal, taken from the shared palette.
+    const HUES = [3, 4, 5, 6, 7];
+    let hueAt = 0;
+    const nextHue = () => HUES[hueAt++ % HUES.length];
+    pointer.hue = nextHue();
     const people = [
-      { cx: 0.56, cy: 0.30, ax: 0.10, ay: 0.12, fx: 0.031, fy: 0.043, p: 0.0 },
-      { cx: 0.82, cy: 0.30, ax: 0.10, ay: 0.12, fx: 0.039, fy: 0.027, p: 2.1 },
-      { cx: 0.76, cy: 0.62, ax: 0.10, ay: 0.08, fx: 0.023, fy: 0.035, p: 4.2 },
+      { cx: 0.56, cy: 0.30, ax: 0.10, ay: 0.12, fx: 0.031, fy: 0.043, p: 0.0, hue: 0 },
+      { cx: 0.82, cy: 0.30, ax: 0.10, ay: 0.12, fx: 0.039, fy: 0.027, p: 2.1, hue: 1 },
+      { cx: 0.76, cy: 0.62, ax: 0.10, ay: 0.08, fx: 0.023, fy: 0.035, p: 4.2, hue: 2 },
     ];
+    let planted = [];   // principals the visitor has left in the field
+
+    const colour = (h) => PALETTE[h];
+    const glyphA = (h, k) => glyphs[h + "a" + k] || (glyphs[h + "a" + k] = fillGlyph("A", colour(h), BW, BH, FACES[k]));
+    const glyphH = (k) => glyphs["h" + k] || (glyphs["h" + k] = fillGlyph("H", "#ffffff", BW, BH, FACES[k]));
+    // Which face a tile wears: quick, small waves of type keep crossing the field.
+    const faceAt = (x, y, t) => {
+      const v = Math.sin(x * 0.011 + t * 1.3) + Math.sin(y * 0.017 - t * 1.0) + Math.sin((x - y) * 0.007 + t * 0.7);
+      return Math.floor(((v + 3) / 6) * FACES.length * 2.999) % FACES.length;
+    };
 
     function layout() {
       ({ ctx, W, H } = sizeCanvas(canvas));
@@ -128,11 +155,12 @@
       BW = narrow ? 56 : 88;          // largest tile
       BH = narrow ? 38 : 58;
       R = Math.min(W, H) * (narrow ? 0.42 : 0.4);
-      G = {
-        A: fillGlyph("A", C.agent, BW, BH),
-        H: fillGlyph("H", C.human, BW, BH),
-        we: glyph("WE", "#ffffff", 40, 26, 900),
-      };
+      glyphs = {};
+    }
+
+    function presence(t, period, offset) {
+      const ph = (t / period + offset) % 1;
+      return smooth(0, 0.05, ph) * (1 - smooth(0.84, 0.89, ph));
     }
 
     function principals(t) {
@@ -140,21 +168,29 @@
         x: W * (p.cx + p.ax * Math.sin(t * p.fx * TAU + p.p)),
         y: H * (p.cy + p.ay * Math.sin(t * p.fy * TAU + p.p * 1.7)),
         r: R * (1 + 0.12 * Math.sin(t * 0.37 + n * 2.3)),
-        w: 1,
-        // Each mandate's shape morphs: p=1 diamond, p=2 circle, p>2 towards a square.
-        norm: 2 + 1.5 * Math.sin(t * 0.22 + n * 2.1),
+        // People come and go: each leaves for a few seconds now and then, and their
+        // agents disperse until they return. The three keep different rhythms.
+        w: presence(t, 41 + n * 9, 0.1 + n * 0.27), hue: p.hue,
+        // Each mandate's shape morphs but stays convex: near 1 a diamond, 2 a circle,
+        // above 2 towards a rounded square.
+        norm: 2.3 + 1.1 * Math.sin(t * 0.22 + n * 2.1),
         rot: 0.4 * Math.sin(t * 0.13 + n),
       }));
-      if (pointer.w > 0.01) P.push({ x: pointer.x, y: pointer.y, r: R * 0.6, w: pointer.w, norm: 2, rot: 0, you: true });
+      // People you leave behind keep wandering too: what a principal wants keeps changing.
+      planted.forEach((q) => P.push({
+        x: q.x + W * 0.07 * Math.sin(t * 0.21 + q.ph), y: q.y + H * 0.08 * Math.sin(t * 0.17 + q.ph * 1.7),
+        r: R * 0.6 * q.reach * (1 + 0.12 * Math.sin(t * 0.4 + q.ph)), w: q.w, hue: q.hue,
+        norm: 2.3 + 1.1 * Math.sin(t * 0.22 + q.ph), rot: 0.4 * Math.sin(t * 0.13 + q.ph),
+      }));
+      if (pointer.w > 0.01) P.push({ x: pointer.x, y: pointer.y, r: R * 0.6 * pointer.reach, w: pointer.w, hue: pointer.hue, norm: 2, rot: 0, you: true });
       return P;
     }
 
-    // Mandate strength at a point: how far each principal's delegation reaches here.
+    // Mandate strength at a point: whose delegation reaches here, and how strongly.
     function sample(x, y, P, t) {
-      // Gentle warp so edges ripple rather than staying geometric.
-      const wx = x + 22 * Math.sin(y * 0.012 + t * 0.6);
-      const wy = y + 22 * Math.cos(x * 0.010 - t * 0.5);
-      let best = 0, count = 0;
+      // No warp: every mandate keeps a convex outline.
+      const wx = x, wy = y;
+      let best = 0, second = 0, own = -1, rival = -1;
       for (let n = 0; n < P.length; n++) {
         const p = P[n];
         let dx = wx - p.x, dy = wy - p.y;
@@ -162,10 +198,10 @@
         const rx = Math.abs(dx * c - dy * s), ry = Math.abs(dx * s + dy * c);
         const d = Math.pow(Math.pow(rx, p.norm) + Math.pow(ry * 1.25, p.norm), 1 / p.norm);
         const m = p.w * Math.max(0, 1 - d / p.r);
-        if (m > 0.18) count += p.w;
-        if (m > best) best = m;
+        if (m > best) { second = best; rival = own; best = m; own = n; }
+        else if (m > second) { second = m; rival = n; }
       }
-      return { f: best, overlap: count > 1.2 };
+      return { f: best, g: second, own, rival, overlap: second > 0.18 };
     }
 
     // Level 0 = one big tile; each level splits a tile into four.
@@ -193,32 +229,53 @@
         dots.rect(x + w / 2 - 1.2, y + h / 2 - 1.2, 2.4, 2.4);
         return;
       }
-      ctx.drawImage(smp.overlap ? G.H : G.A, x, y, w, h);
+      if (smp.overlap) {
+        // Two mandates claim this agent: it flashes between their colours.
+        // Only the colour changes; each stays as pale as its own mandate is here.
+        const flip = Math.sin(t * 11 + x * 0.071 + y * 0.113) > 0;
+        ctx.globalAlpha = 0.22 + 0.78 * smooth(0.05, 0.6, flip ? smp.f : smp.g);
+        ctx.drawImage(glyphA(P[flip ? smp.own : smp.rival].hue, faceAt(x, y, t)), x, y, w, h);
+        return;
+      }
+      // An agent wears its principal's colour, paler the further the mandate has travelled.
+      ctx.globalAlpha = 0.22 + 0.78 * smooth(0.05, 0.6, smp.f);
+      ctx.drawImage(glyphA(P[smp.own].hue, faceAt(x, y, t)), x, y, w, h);
     }
 
     function frame(now) {
-      const t = reduceMotion ? 30 : (now - t0) / 1000;
+      const t = reduceMotion ? 5 : (now - t0) / 1000;
       pointer.w += (pointer.target - pointer.w) * 0.12;
+      // Holding the pointer down widens your mandate: up to 2.6 times over two seconds.
+      pointer.reach = pointer.downAt ? 1 + Math.min(1.6, ((now - pointer.downAt) / 1000) * 0.8) : 1 + (pointer.reach - 1) * 0.85;
+      // An H you leave behind stays for a while, then leaves like anyone else.
+      planted.forEach((q) => { if (now - q.born > 25000) q.target = 0; q.w += (q.target - q.w) * (q.target ? 0.1 : 0.03); });
+      planted = planted.filter((q) => q.target > 0 || q.w > 0.02);
       const P = principals(t);
       ctx.clearRect(0, 0, W, H);
 
       const dots = new Path2D();
       const cols = Math.ceil(W / BW), rows = Math.ceil(H / BH);
       const ox = (W - cols * BW) / 2, oy = (H - rows * BH) / 2;
+      // The tile each principal stands on is its H: a solid block in its colour.
+      const seats = new Map();
+      P.forEach((p) => {
+        const key = Math.floor((p.x - ox) / BW) + "," + Math.floor((p.y - oy) / BH);
+        if (p.w > 0.3 && !seats.has(key)) seats.set(key, p);
+      });
       for (let j = 0; j < rows; j++)
         for (let i = 0; i < cols; i++)
-          cell(ox + i * BW, oy + j * BH, BW, BH, 0, P, t, dots);
+          if (!seats.has(i + "," + j)) cell(ox + i * BW, oy + j * BH, BW, BH, 0, P, t, dots);
+      ctx.globalAlpha = 1;
       ctx.fillStyle = C.faint;
       ctx.fill(dots);
 
-      // Principals: red WE badges. The visitor's badge is their cursor.
-      P.forEach((p) => {
-        ctx.globalAlpha = p.w;
-        ctx.fillStyle = C.human;
-        pill(ctx, p.x - 30, p.y - 17, 60, 34); ctx.fill();
-        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
-        pill(ctx, p.x - 30, p.y - 17, 60, 34); ctx.stroke();
-        ctx.drawImage(G.we, p.x - 20, p.y - 13, 40, 26);
+      seats.forEach((p, key) => {
+        const [i, j] = key.split(",").map(Number);
+        const x = ox + i * BW, y = oy + j * BH;
+        ctx.globalAlpha = Math.min(1, p.w * 1.2);
+        ctx.fillStyle = colour(p.hue);
+        ctx.fillRect(x + 2, y + 2, BW - 4, BH - 4);
+        ctx.drawImage(glyphH(faceAt(x, y, t)), x + BW * 0.14, y + BH * 0.12, BW * 0.72, BH * 0.76);
       });
       ctx.globalAlpha = 1;
 
@@ -237,11 +294,32 @@
       pointer.target = 0;
       if (reduceMotion) { pointer.w = 0; frame(performance.now()); }
     });
-    // Click: go straight to the content, as a cover page would.
-    canvas.addEventListener("click", () => {
-      const next = document.getElementById("about");
-      if (next) next.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    // Press and hold: the longer you hold, the further your H's influence reaches.
+    // Release: your H stays where it is, with that reach. Up to three stay; then the
+    // oldest leaves.
+    canvas.addEventListener("pointerdown", (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.target = 1;
+      pointer.downAt = performance.now();
     });
+    const release = (e, keep) => {
+      if (!pointer.downAt) return;
+      const now = performance.now();
+      const reach = 1 + Math.min(1.6, ((now - pointer.downAt) / 1000) * 0.8);
+      pointer.downAt = 0;
+      if (!keep) return;
+      const r = canvas.getBoundingClientRect();
+      const ph = Math.random() * TAU, t = (now - t0) / 1000;
+      // Start the wander from here, so the H does not jump when it is left behind.
+      planted.push({ x: e.clientX - r.left - W * 0.07 * Math.sin(t * 0.21 + ph), y: e.clientY - r.top - H * 0.08 * Math.sin(t * 0.17 + ph * 1.7),
+        ph, reach, born: now, w: Math.max(pointer.w, 0.5), target: 1, hue: pointer.hue });
+      const staying = planted.filter((q) => q.target > 0);
+      if (staying.length > 3) staying[0].target = 0;
+      pointer.hue = nextHue(); pointer.w = 0; pointer.reach = 1;
+      if (reduceMotion) { planted.forEach((q) => { q.w = q.target; }); frame(performance.now()); }
+    };
+    canvas.addEventListener("pointerup", (e) => release(e, true));
+    canvas.addEventListener("pointercancel", (e) => release(e, false));   // a scroll gesture, not a press
 
     layout();
     if (reduceMotion) frame(0);
@@ -250,19 +328,31 @@
   }
 
   /* ---------------- Bands: a wave of H and a wave of A ---------------- */
-  function band(canvas) {
+  function band(canvas, index) {
     let ctx, W, H, cw, ch, G, running = false, raf = 0;
     const t0 = performance.now();
+    const base = (index || 0) * 3;
+    const pick = (k, stride) => PALETTE[(((k * stride + base) % PALETTE.length) + PALETTE.length) % PALETTE.length];
 
     function layout() {
       ({ ctx, W, H } = sizeCanvas(canvas));
       cw = W < 700 ? 14 : 17;
       ch = W < 700 ? 15 : 18;
-      G = { H: glyph("H", C.human, cw, ch, 900), A: glyph("A", C.agent, cw, ch) };
+      G = {};
     }
+    const tileFor = (text, col, k) => G[text + col + k] || (G[text + col + k] = fillGlyph(text, col, cw, ch, FACES[k]));
+    const faceAt = (x, y, t) => {
+      const v = Math.sin(x * 0.011 + t * 1.3) + Math.sin(y * 0.05 - t * 1.0) + Math.sin(x * 0.007 + t * 0.7);
+      return Math.floor(((v + 3) / 6) * FACES.length * 2.999) % FACES.length;
+    };
+    // The two ribbons, as phases: one drifts right, the other left.
+    const phaseH = (u, v, t) => u * 9 - t * 0.9 + Math.sin(v * 3 + t * 0.3) * 1.2;
+    const phaseA = (u, v, t) => u * 7 + t * 1.2 - v * 4 + 2;
+    const crest = (ph) => Math.round((ph - Math.PI / 2) / TAU);   // which wave of the ribbon
 
     function frame(now) {
-      const t = reduceMotion ? 6 : (now - t0) / 1000;
+      // Unhurried: the ribbons drift at well under half the hero's pace.
+      const t = reduceMotion ? 6 : ((now - t0) / 1000) * 0.4;
       ctx.clearRect(0, 0, W, H);
       const cols = Math.ceil(W / cw) + 1, rows = Math.ceil(H / ch);
       const offY = (H - rows * ch) / 2 + ch / 2;
@@ -273,16 +363,49 @@
         for (let i = 0; i < cols; i++) {
           const x = i * cw + (j % 2 ? cw / 2 : 0);
           const u = x / W;
-          const h = smooth(0.45, 1, 0.5 + 0.5 * Math.sin(u * 9 - t * 0.9 + Math.sin(v * 3 + t * 0.3) * 1.2));
-          const a = smooth(0.45, 1, 0.5 + 0.5 * Math.sin(u * 7 + t * 1.2 - v * 4 + 2));
-          // Two principals' waves of agents; where they cross, a human is called in.
-          if (h > 0.35 && a > 0.35) tile(ctx, G.H, x, y, cw, ch, 0.6 + 0.4 * Math.min(h, a));
-          else if (h < 0.05 && a < 0.05) { faint.moveTo(x + 1.2, y); faint.arc(x, y, 1.2, 0, TAU); }
-          else tile(ctx, G.A, x, y, cw, ch, 0.2 + 0.75 * Math.max(h, a));
+          const pH = phaseH(u, v, t), pA = phaseA(u, v, t);
+          const h = smooth(0.45, 1, 0.5 + 0.5 * Math.sin(pH));
+          const a = smooth(0.45, 1, 0.5 + 0.5 * Math.sin(pA));
+          if (h < 0.05 && a < 0.05) { faint.moveTo(x + 1.2, y); faint.arc(x, y, 1.2, 0, TAU); continue; }
+          // Each wave of a ribbon follows one person and wears their colour.
+          const colH = pick(crest(pH), 2), colA = pick(crest(pA), 3) ;
+          const k = faceAt(x, y, t);
+          let col = h >= a ? colH : colA;
+          if (h > 0.35 && a > 0.35) {
+            // Two people's agents cross: they flash between the two colours.
+            // Only the colour changes; the agent keeps its own ribbon's strength.
+            let m = Math.max(h, a);
+            if (Math.sin(t * 7 + x * 0.071 + y * 0.113) > 0) { col = h >= a ? colA : colH; m = Math.min(h, a); }
+            ctx.globalAlpha = 0.3 + 0.7 * m;
+            tile(ctx, tileFor("A", col, k), x, y, cw, ch, 0.2 + 0.75 * m);
+          } else {
+            const m = Math.max(h, a);
+            ctx.globalAlpha = 0.3 + 0.7 * m;
+            tile(ctx, tileFor("A", col, k), x, y, cw, ch, 0.2 + 0.75 * m);
+          }
         }
       }
+      ctx.globalAlpha = 1;
       ctx.fillStyle = C.faint;
       ctx.fill(faint);
+
+      // One H rides the crest of each wave, leading its agents: a solid block in its colour.
+      const seat = (u, v, col) => {
+        if (u < -0.05 || u > 1.05) return;
+        const j = Math.round((v * H - offY) / ch), y = offY + j * ch;
+        const x = Math.round((u * W - (j % 2 ? cw / 2 : 0)) / cw) * cw + (j % 2 ? cw / 2 : 0);
+        const w = cw, hh = ch;                     // the same size as an agent
+        ctx.fillStyle = col;
+        ctx.fillRect(x - w / 2, y - hh / 2, w, hh);
+        ctx.drawImage(tileFor("H", "#ffffff", faceAt(x, y, t)), x - w * 0.4, y - hh * 0.4, w * 0.8, hh * 0.8);
+      };
+      for (let k = -3; k <= 6; k++) {
+        // Follow the waves currently on screen: one ribbon's crests count down, the other's up.
+        const kh = k - Math.floor(t * 0.9 / TAU), ka = k + Math.floor(t * 1.2 / TAU);
+        const vh = 0.5 + 0.18 * Math.sin(kh * 2.3), va = 0.5 + 0.18 * Math.sin(ka * 1.7 + 1);
+        seat((Math.PI / 2 + TAU * kh + t * 0.9 - Math.sin(vh * 3 + t * 0.3) * 1.2) / 9, vh, pick(kh, 2));
+        seat((Math.PI / 2 + TAU * ka - t * 1.2 + va * 4 - 2) / 7, va, pick(ka, 3));
+      }
       if (running && !reduceMotion) raf = requestAnimationFrame(frame);
     }
 
@@ -298,13 +421,14 @@
     const all = [];
     const h = document.getElementById("field");
     if (h) all.push(hero(h));
-    document.querySelectorAll("canvas.band").forEach((c) => all.push(band(c)));
+    document.querySelectorAll("canvas.band").forEach((c, i) => all.push(band(c, i)));
     let to;
     window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => all.forEach((i) => i.relayout()), 150); });
   }
 
   const ready = document.fonts && document.fonts.load
-    ? Promise.all([document.fonts.load('800 condensed 20px "Archivo"'), document.fonts.ready]).catch(() => {})
+    ? Promise.all([document.fonts.load('800 condensed 20px "Archivo"'), document.fonts.ready]
+        .concat(FACES.map((f) => document.fonts.load(`${f.weight} 20px "${f.family}"`, "AH")))).catch(() => {})
     : Promise.resolve();
   ready.then(init);
 })();

@@ -6,14 +6,14 @@ Plain HTML, CSS and JavaScript, no build step. Changes go live a minute or two a
 
 ## Files
 
-- `index.html`: all page content (About, Call for papers, Dates, Program, Accepted papers, Organizers, FAQ, Contact)
-- `style.css`: layout and typography (Archivo from Google Fonts)
-- `field.js`: the canvas animations, built from three marks:
-  - **WE** (red badge) = a principal: a person or a collective such as a household, team, or community.
-  - **A** = an agent. Big A's are direct delegates; each split into four smaller A's is one more level of sub-delegation.
-  - **H** = a human called back in: where mandates overlap, agents escalate instead of deciding alone.
-  - Hero: a mosaic of agent tiles that keeps merging and splitting (a quadtree, four levels). Each principal's mandate morphs between diamond, circle and square. While hovering, the cursor becomes a WE with its own mandate. Clicking the field scrolls down to the content.
-  - Bands between sections: two waves of agents pass through each other; where they meet, H.
+- `index.html`: all page content (About, Why multi-principal, Three questions, Topics, Settings, How to submit, Dates, Program, Accepted papers, Attending, Organizers, FAQ, Contact). The CSS and JS links carry a `?v=` version; bump it when you change either file so browsers fetch the new one.
+- `style.css`: layout and typography. Headings are Hanken Grotesk (black); everything else is Space Grotesk. Later rules in the file override earlier ones.
+- `field.js`: the canvas animations.
+  - **H** = a person, a principal: a solid tile in their own colour.
+  - **A** = an agent. Each A wears its principal's colour, large and vivid near the H, smaller and paler further out.
+  - Hero: a mosaic of A tiles that keeps merging and splitting (a quadtree, four levels) around three wandering H tiles. Where two mandates overlap, the A's flip between the two colours. Each H leaves for a few seconds now and then. The tile under the cursor is the visitor's own H; press and hold to widen its reach, release to leave it in place (up to three stay, each for about 25 seconds).
+  - Letters drift through five wide display faces (Anybody, Alfa Slab One, Unbounded, Dela Gothic One, Bowlby One), loaded from Google Fonts for the letters A and H only.
+  - Bands between sections: two ribbons of A's pass through each other, slowly. One H rides each wave and gives it its colour.
   - Animations pause when off screen and show a still frame for visitors who prefer reduced motion.
 - `photos/`: organizer photos, shown in their original colours.
 - `favicon.svg`: tab icon
@@ -21,14 +21,17 @@ Plain HTML, CSS and JavaScript, no build step. Changes go live a minute or two a
 
 ## Colour key
 
-- Red `#e8432a`: people (WE principals, H escalation)
-- Blue `#2b3bf0`: agents (A)
+The field uses one palette, `PALETTE` in `field.js`: the Progress Pride rainbow (red `#e5383b`, blue `#2b6ff3`, green `#1fa35c`, orange `#f7931e`, violet `#7b3fe4`, gold `#eeb000`) plus the trans flag's pink `#ef5fa0` and light blue `#2aaee0`, each deepened a little for legibility. The first three are the seeded principals.
+
+## Research questions
+
+The "Three questions" section, its citations and its reference list are generated from the workshop proposal's LaTeX (`Sections/01-Motivations.tex`) and `references.bib`; do not edit that block by hand.
 
 ## Still to fill in
 
 Search `index.html` for `TODO`:
 
-- Contact email
+- Contact email (planned: artificial.we@reality.design, once the Google Group can receive mail)
 
 Also check the notification date (25 Feb 2027) against CHI's early registration deadline once it is published.
 
