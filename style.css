@@ -359,7 +359,7 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 0.96; }
 .nav .inner { align-items: center; }
 .nav .mark { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
 .nav .mark small { margin-left: 0; line-height: 1; position: relative; top: 1px; }
-.nav ul { align-items: center; margin: 0; }
+.nav ul { align-items: center; margin: 0 0 0 auto; }
 .nav ul li { margin: 0; display: flex; align-items: center; }
 .nav ul a { display: block; line-height: 1; padding: 6px 0; position: relative; top: 1px; }
 .nav .button { line-height: 1; }
