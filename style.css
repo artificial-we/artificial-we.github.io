@@ -450,3 +450,28 @@ main a:hover, footer a:hover { background-size: 100% 4px; filter: none; }
 main .people a { background: var(--white); padding: 12px; }
 main .people a:hover { background: linear-gradient(var(--white), var(--white)) padding-box, var(--rainbow) border-box; }
 main .questions a, main .questions a:hover, main details.refs a, main details.refs a:hover { background: none; padding-bottom: 0; }
+
+/* Workshop proposal: the text beside the paper's first page. The page and its label are one link that downloads the PDF. */
+.proposal { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 18px 32px; align-items: center; margin: 0 0 1em; }
+.proposal p { margin: 0; }
+main a.pdf-thumb { display: block; background: none; padding: 0; }
+.pdf-thumb img {
+  display: block; width: 100%; height: auto; background: var(--white);
+  border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(18, 20, 46, 0.06), 0 10px 26px rgba(18, 20, 46, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pdf-thumb:hover img { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(18, 20, 46, 0.08), 0 16px 34px rgba(18, 20, 46, 0.18); }
+.pdf-thumb-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 14px; }
+.pdf-thumb-label b {
+  padding: 8px 14px; border-radius: 999px; background: var(--ink); color: #fff;
+  font-size: 0.7rem; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: 0.09em; white-space: nowrap;
+}
+.pdf-thumb-label b::before { content: "\2193\00a0"; }
+.pdf-thumb:hover .pdf-thumb-label b { background: var(--rainbow); text-shadow: 0 0 8px rgba(18, 20, 46, 0.45); }
+.pdf-thumb-label span { font-size: 0.76rem; color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 640px) {
+  .proposal { grid-template-columns: minmax(0, 1fr); }
+  main a.pdf-thumb { max-width: 22rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pdf-thumb img { transition: none; } }
